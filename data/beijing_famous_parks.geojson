@@ -1,0 +1,282 @@
+{
+  "type": "FeatureCollection",
+  "name": "beijing_famous_parks",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2689,
+          39.9975
+        ]
+      },
+      "properties": {
+        "id": "summer-palace",
+        "name": "颐和园",
+        "district": "海淀区",
+        "intro": "清代皇家园林代表，以昆明湖、万寿山为主体，融合湖景、山景、长廊、佛香阁等建筑景观，是北京最具代表性的古典园林之一。",
+        "highlights": "昆明湖、万寿山、长廊、佛香阁、十七孔桥",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q4132",
+        "article": "https://zh.wikipedia.org/wiki/%E9%A2%90%E5%92%8C%E5%9B%AD",
+        "image_file": "images/summer-palace.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg",
+        "image_license": "CC BY 2.0",
+        "image_author": "xiquinhosilva"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4066,
+          39.8822
+        ]
+      },
+      "properties": {
+        "id": "temple-of-heaven",
+        "name": "天坛公园",
+        "district": "东城区",
+        "intro": "明清两代皇帝祭天、祈谷的重要坛庙建筑群，祈年殿、圜丘、回音壁等空间具有鲜明礼制和声学特色。",
+        "highlights": "祈年殿、圜丘、皇穹宇、回音壁、古柏群",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q125445",
+        "article": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%9D%9B",
+        "image_file": "images/temple-of-heaven.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "Shujianyang"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.383055555,
+          39.924444444
+        ]
+      },
+      "properties": {
+        "id": "beihai-park",
+        "name": "北海公园",
+        "district": "西城区",
+        "intro": "北京城内历史悠久的皇家园林，以北海水面、琼华岛、白塔和沿湖建筑构成核心景观，靠近故宫西北侧。",
+        "highlights": "白塔、琼华岛、九龙壁、团城、湖面游船",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q133650",
+        "article": "https://zh.wikipedia.org/wiki/%E5%8C%97%E6%B5%B7%E5%85%AC%E5%9B%AD",
+        "image_file": "images/beihai-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Beihai_Park_2.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "EditQ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.390555555,
+          39.923611111
+        ]
+      },
+      "properties": {
+        "id": "jingshan-park",
+        "name": "景山公园",
+        "district": "西城区",
+        "intro": "位于故宫北侧的历史园林，登上景山可俯瞰故宫中轴线与北京老城，是观察城市格局的经典位置。",
+        "highlights": "万春亭、故宫俯瞰、中轴线视角、牡丹景观",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q734499",
+        "article": "https://zh.wikipedia.org/wiki/%E6%99%AF%E5%B1%B1%E5%85%AC%E5%9B%AD",
+        "image_file": "images/jingshan-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Jingshan_from_the_southwest_(20211107141052).jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "N509FZ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.388,
+          39.9083
+        ]
+      },
+      "properties": {
+        "id": "zhongshan-park",
+        "name": "北京中山公园",
+        "district": "东城区",
+        "intro": "位于天安门西侧，前身为社稷坛，既保留坛庙格局，也形成了古树、花坛和纪念性空间结合的城市公园。",
+        "highlights": "社稷坛、中山堂、古柏、郁金香花展",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q970561",
+        "article": "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E4%B8%AD%E5%B1%B1%E5%85%AC%E5%9B%AD",
+        "image_file": "images/zhongshan-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E7%A4%BE%E7%A8%B7%E5%9D%9B%E4%B8%AD%E5%B1%B1%E5%A0%822018.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "ScareCriterion12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.375463888,
+          39.872438888
+        ]
+      },
+      "properties": {
+        "id": "taoranting-park",
+        "name": "陶然亭公园",
+        "district": "西城区",
+        "intro": "北京较早建成的现代城市公园之一，以湖面、陶然亭和“中华名亭园”闻名，兼具历史遗迹与市民休闲属性。",
+        "highlights": "陶然亭、中华名亭园、湖景、冬季冰雪活动",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q835886",
+        "article": "https://zh.wikipedia.org/wiki/%E9%99%B6%E7%84%B6%E4%BA%AD%E5%85%AC%E5%9B%AD",
+        "image_file": "images/taoranting-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Taoranting_Park_1.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "Yeti-Hunter"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.31399,
+          39.91569
+        ]
+      },
+      "properties": {
+        "id": "yuyuantan-park",
+        "name": "玉渊潭公园",
+        "district": "海淀区",
+        "intro": "位于北京西部，以大面积水域和春季樱花景观著称，是城市休闲、赏花和亲水活动的重要公园。",
+        "highlights": "樱花园、湖区游船、中央电视塔视角",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q12011122",
+        "article": "https://zh.wikipedia.org/wiki/%E7%8E%89%E6%B8%8A%E6%BD%AD%E5%85%AC%E5%9B%AD",
+        "image_file": "images/yuyuantan-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Yuyuantan_Park_2010.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "Wpcpey"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.313144444,
+          39.941366666
+        ]
+      },
+      "properties": {
+        "id": "zizhuyuan-park",
+        "name": "紫竹院公园",
+        "district": "海淀区",
+        "intro": "以竹景、水景和江南园林意趣为特色的城市公园，园内湖渠相连，适合慢行、赏竹与家庭休闲。",
+        "highlights": "竹林、水榭、湖区、荷花、游船",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q7261399",
+        "article": "https://zh.wikipedia.org/wiki/%E7%B4%AB%E7%AB%B9%E9%99%A2%E5%85%AC%E5%9B%AD",
+        "image_file": "images/zizhuyuan-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Bamboopic1.jpg",
+        "image_license": "CC BY 2.0",
+        "image_author": "PhotoBobil"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.179691666,
+          39.990997222
+        ]
+      },
+      "properties": {
+        "id": "fragrant-hills",
+        "name": "香山公园",
+        "district": "海淀区",
+        "intro": "北京西山地区著名山地公园，以秋季红叶、山地步道和历史园林遗迹闻名，是北京季节性游览热点。",
+        "highlights": "香山红叶、香炉峰、碧云寺、山地步道",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q943688",
+        "article": "https://zh.wikipedia.org/wiki/%E9%A6%99%E5%B1%B1%E5%85%AC%E5%9B%AD",
+        "image_file": "images/fragrant-hills.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%EF%BC%8C%E9%A6%99%E5%B1%B1%E7%BA%A2%E5%8F%B6_-_panoramio.jpg",
+        "image_license": "CC BY-SA 3.0",
+        "image_author": "zengsx"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.38605833,
+          40.01770278
+        ]
+      },
+      "properties": {
+        "id": "olympic-forest-park",
+        "name": "奥林匹克森林公园",
+        "district": "朝阳区",
+        "intro": "位于北京中轴线北端，是北京奥运会配套建设的大型城市生态公园，空间开阔，适合跑步、骑行和湖畔休闲。",
+        "highlights": "奥海、仰山、湿地景观、跑步绿道、中轴线北端",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q7089073",
+        "article": "https://zh.wikipedia.org/wiki/%E5%A5%A7%E6%9E%97%E5%8C%B9%E5%85%8B%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9C%92",
+        "image_file": "images/olympic-forest-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Olmypic_Forest_Park_in_Summer,_riverbank,_Beijing,_Jun_2016.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "颜邯"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.47944444,
+          39.94555556
+        ]
+      },
+      "properties": {
+        "id": "chaoyang-park",
+        "name": "朝阳公园",
+        "district": "朝阳区",
+        "intro": "北京东部大型综合性城市公园，兼有湖区、草坪、运动休闲和大型活动空间，是朝阳区代表性公共绿地。",
+        "highlights": "湖区、草坪、运动空间、城市活动场地",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q1062603",
+        "article": "https://zh.wikipedia.org/wiki/%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD_(%E5%8C%97%E4%BA%AC)",
+        "image_file": "images/chaoyang-park.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:South_gate_of_Chaoyang_Park_20240818154413.jpg",
+        "image_license": "CC BY-SA 4.0",
+        "image_author": "TurnOnTheNight"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.306793055,
+          40.012045
+        ]
+      },
+      "properties": {
+        "id": "yuanmingyuan",
+        "name": "圆明园遗址公园",
+        "district": "海淀区",
+        "intro": "清代大型皇家园林遗址，保留西洋楼遗迹、水系和园林格局，是认识北京历史记忆与遗址保护的重要场所。",
+        "highlights": "大水法遗址、西洋楼、湖区、遗址景观、荷花",
+        "wikidata_url": "https://www.wikidata.org/wiki/Q907894",
+        "article": "https://zh.wikipedia.org/wiki/%E5%9C%86%E6%98%8E%E5%9B%AD",
+        "image_file": "images/yuanmingyuan.jpg",
+        "image_description_url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_Haiyantang_20130126.JPG",
+        "image_license": "CC BY-SA 3.0",
+        "image_author": "颐园新居"
+      }
+    }
+  ]
+}

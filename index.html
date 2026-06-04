@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北京著名公园地图导览</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --panel: #fffaf1;
+      --ink: #18231f;
+      --muted: #6c756f;
+      --line: #d7cbbb;
+      --green: #1e5d46;
+      --green-2: #dce9dd;
+      --red: #a33d32;
+      --gold: #b88b48;
+      --map-bg: #efe7d8;
+      --shadow: 0 18px 45px rgba(26, 37, 31, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    .app {
+      height: 100%;
+      min-height: 720px;
+      display: grid;
+      grid-template-rows: 72px 1fr;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 241, 231, 0.96);
+      z-index: 5;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(23px, 2.8vw, 34px);
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    .tool-button:hover,
+    .tool-button:focus-visible {
+      border-color: var(--green);
+      outline: none;
+    }
+
+    .tool-button.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--panel);
+    }
+
+    .shell {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 310px minmax(440px, 1fr) 390px;
+    }
+
+    .sidebar,
+    .detail {
+      min-height: 0;
+      overflow: auto;
+      background: var(--panel);
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      padding: 20px 18px;
+    }
+
+    .detail {
+      border-left: 1px solid var(--line);
+      display: grid;
+      grid-template-rows: 238px 1fr;
+    }
+
+    .label {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .search {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fffdfa;
+      padding: 0 12px;
+      color: var(--ink);
+    }
+
+    .search:focus {
+      border-color: var(--green);
+      outline: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .chip {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fffdfa;
+      padding: 0 11px;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--panel);
+    }
+
+    .list-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .park-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .park-card {
+      width: 100%;
+      min-height: 82px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .park-card:hover,
+    .park-card.active {
+      border-color: var(--line);
+      background: var(--paper);
+    }
+
+    .park-card.active {
+      box-shadow: inset 3px 0 0 var(--green);
+    }
+
+    .park-card strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .park-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .map-wrap {
+      position: relative;
+      min-height: 0;
+      background: var(--map-bg);
+    }
+
+    #map {
+      position: absolute;
+      inset: 0;
+      background: var(--map-bg);
+    }
+
+    .map-intro {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      z-index: 500;
+      width: min(420px, calc(100% - 36px));
+      border: 1px solid rgba(215, 203, 187, 0.82);
+      border-radius: 8px;
+      background: rgba(255, 250, 241, 0.92);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .map-intro h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.5vw, 38px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .map-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .map-status {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 500;
+      border: 1px solid rgba(215, 203, 187, 0.82);
+      border-radius: 8px;
+      background: rgba(255, 250, 241, 0.92);
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(26, 37, 31, 0.11);
+    }
+
+    .park-marker {
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--panel);
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 6px rgba(163, 61, 50, 0.16), 0 8px 18px rgba(64, 42, 32, 0.25);
+    }
+
+    .park-marker.active {
+      width: 24px;
+      height: 24px;
+      background: var(--green);
+      box-shadow: 0 0 0 8px rgba(30, 93, 70, 0.18), 0 12px 26px rgba(30, 93, 70, 0.28);
+    }
+
+    .park-label {
+      border: 1px solid rgba(30, 93, 70, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 250, 241, 0.94);
+      color: var(--ink);
+      padding: 4px 7px;
+      box-shadow: 0 6px 18px rgba(26, 37, 31, 0.12);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    }
+
+    .popup-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .popup-text {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .detail-image {
+      min-height: 0;
+      background: #e6dccd;
+      overflow: hidden;
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-body {
+      padding: 22px;
+    }
+
+    .district {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .detail-body h2 {
+      margin: 6px 0 14px;
+      font-size: 32px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      margin: 0 0 20px;
+      color: #2e3a35;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 20px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      background: var(--green-2);
+      color: var(--green);
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdfa;
+      padding: 12px;
+    }
+
+    .meta-box span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meta-box strong {
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .source-list a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .photo-credit {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .empty-state {
+      padding: 18px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1180px) {
+      .app {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .shell {
+        grid-template-columns: 300px 1fr;
+        grid-template-rows: minmax(620px, 70vh) auto;
+      }
+
+      .detail {
+        grid-column: 1 / -1;
+        grid-template-columns: 40% 1fr;
+        grid-template-rows: auto;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 16px;
+      }
+
+      .brand {
+        display: grid;
+        gap: 8px;
+      }
+
+      .brand h1,
+      .brand p {
+        white-space: normal;
+      }
+
+      .toolbar {
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 620px auto;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .detail {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-image {
+        height: 230px;
+      }
+
+      .map-intro {
+        width: calc(100% - 24px);
+        left: 12px;
+        top: 12px;
+      }
+
+      .map-status {
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>北京公园地图</h1>
+        <p>真实坐标 · 图文介绍 · 点击导览</p>
+      </div>
+      <div class="toolbar" aria-label="地图操作">
+        <button id="fitAll" class="tool-button primary" type="button">查看全部</button>
+        <button id="locateSelected" class="tool-button" type="button">定位当前</button>
+      </div>
+    </header>
+
+    <section class="shell">
+      <aside class="sidebar">
+        <p class="label">公园筛选</p>
+        <input id="search" class="search" type="search" placeholder="搜索公园、行政区或亮点" />
+        <div id="filters" class="filters"></div>
+        <div class="list-meta">
+          <span id="resultCount">0 个公园</span>
+          <span>点击列表或地图点位</span>
+        </div>
+        <div id="parkList" class="park-list"></div>
+      </aside>
+
+      <section class="map-wrap" aria-label="北京市著名公园地图">
+        <div id="map"></div>
+        <div class="map-intro">
+          <h2>北京著名公园导览</h2>
+          <p>地图标注了 12 个代表性公园的位置。红色点位为普通状态，绿色点位为当前选中公园，右侧同步显示图片、介绍、亮点和坐标。</p>
+        </div>
+        <div id="mapStatus" class="map-status">正在加载地图数据</div>
+      </section>
+
+      <aside id="detail" class="detail" aria-live="polite"></aside>
+    </section>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script>
+    const state = {
+      parks: [],
+      selectedId: "",
+      district: "全部",
+      query: "",
+      markers: new Map(),
+      labels: new Map(),
+      map: null
+    };
+
+    const els = {
+      search: document.querySelector("#search"),
+      filters: document.querySelector("#filters"),
+      parkList: document.querySelector("#parkList"),
+      detail: document.querySelector("#detail"),
+      resultCount: document.querySelector("#resultCount"),
+      mapStatus: document.querySelector("#mapStatus"),
+      fitAll: document.querySelector("#fitAll"),
+      locateSelected: document.querySelector("#locateSelected")
+    };
+
+    function textOf(park) {
+      const props = park.properties;
+      return `${props.name} ${props.district} ${props.highlights} ${props.intro}`;
+    }
+
+    function filteredParks() {
+      return state.parks.filter((park) => {
+        const props = park.properties;
+        const districtMatch = state.district === "全部" || props.district === state.district;
+        const queryMatch = textOf(park).includes(state.query.trim());
+        return districtMatch && queryMatch;
+      });
+    }
+
+    function markerIcon(active) {
+      return L.divIcon({
+        className: "",
+        html: `<span class="park-marker ${active ? "active" : ""}"></span>`,
+        iconSize: active ? [24, 24] : [20, 20],
+        iconAnchor: active ? [12, 12] : [10, 10]
+      });
+    }
+
+    function labelIcon(name) {
+      return L.divIcon({
+        className: "",
+        html: `<span class="park-label">${name}</span>`,
+        iconAnchor: [-12, 10]
+      });
+    }
+
+    function parkLatLng(park) {
+      const [lng, lat] = park.geometry.coordinates;
+      return [lat, lng];
+    }
+
+    function makePopup(park) {
+      const props = park.properties;
+      return `
+        <p class="popup-title">${props.name}</p>
+        <p class="popup-text">${props.district} · ${props.highlights.split("、").slice(0, 3).join("、")}</p>
+      `;
+    }
+
+    function selectPark(id, options = {}) {
+      const park = state.parks.find((item) => item.properties.id === id);
+      if (!park) return;
+      state.selectedId = id;
+      renderList();
+      renderDetail();
+      updateMarkers();
+      if (options.pan !== false && state.map) {
+        state.map.flyTo(parkLatLng(park), Math.max(state.map.getZoom(), 12), {
+          duration: 0.7
+        });
+      }
+      const marker = state.markers.get(id);
+      if (marker && options.popup !== false) marker.openPopup();
+    }
+
+    function fitVisibleParks() {
+      const parks = filteredParks();
+      if (!parks.length || !state.map) return;
+      const bounds = L.latLngBounds(parks.map(parkLatLng));
+      state.map.fitBounds(bounds, { padding: [52, 52], maxZoom: 12 });
+    }
+
+    function renderFilters() {
+      const districts = ["全部", ...new Set(state.parks.map((park) => park.properties.district))];
+      els.filters.innerHTML = districts.map((district) => `
+        <button class="chip ${district === state.district ? "active" : ""}" type="button" data-district="${district}">${district}</button>
+      `).join("");
+      els.filters.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.district = button.dataset.district;
+          const first = filteredParks()[0];
+          if (first) state.selectedId = first.properties.id;
+          render();
+          fitVisibleParks();
+        });
+      });
+    }
+
+    function renderList() {
+      const parks = filteredParks();
+      els.resultCount.textContent = `${parks.length} 个公园`;
+      if (!parks.length) {
+        els.parkList.innerHTML = `<div class="empty-state">没有找到匹配的公园。可以换一个关键词，或切回“全部”行政区。</div>`;
+        return;
+      }
+      els.parkList.innerHTML = parks.map((park) => {
+        const props = park.properties;
+        const active = props.id === state.selectedId ? "active" : "";
+        return `
+          <button class="park-card ${active}" type="button" data-id="${props.id}">
+            <strong>${props.name}</strong>
+            <span>${props.district} · ${props.highlights.split("、").slice(0, 3).join("、")}</span>
+          </button>
+        `;
+      }).join("");
+      els.parkList.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => selectPark(button.dataset.id));
+      });
+    }
+
+    function renderDetail() {
+      const park = state.parks.find((item) => item.properties.id === state.selectedId) || filteredParks()[0] || state.parks[0];
+      if (!park) {
+        els.detail.innerHTML = "";
+        return;
+      }
+      const props = park.properties;
+      const [lng, lat] = park.geometry.coordinates;
+      const tags = props.highlights.split("、").map((tag) => `<span class="tag">${tag}</span>`).join("");
+      const credit = [props.image_license, props.image_author].filter(Boolean).join(" · ");
+      els.detail.innerHTML = `
+        <div class="detail-image">
+          <img src="data/${props.image_file}" alt="${props.name}" />
+        </div>
+        <div class="detail-body">
+          <span class="district">${props.district}</span>
+          <h2>${props.name}</h2>
+          <p class="intro">${props.intro}</p>
+          <p class="label">游览亮点</p>
+          <div class="tags">${tags}</div>
+          <div class="meta">
+            <div class="meta-box">
+              <span>纬度</span>
+              <strong>${lat.toFixed(6)}</strong>
+            </div>
+            <div class="meta-box">
+              <span>经度</span>
+              <strong>${lng.toFixed(6)}</strong>
+            </div>
+          </div>
+          <div class="source-list">
+            <a href="${props.article}" target="_blank" rel="noreferrer">百科资料</a>
+            <a href="${props.wikidata_url}" target="_blank" rel="noreferrer">Wikidata 坐标来源</a>
+            <a href="${props.image_description_url}" target="_blank" rel="noreferrer">图片来源</a>
+            <div class="photo-credit">${credit || "图片署名信息见来源页面"}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateMarkers() {
+      state.markers.forEach((marker, id) => {
+        marker.setIcon(markerIcon(id === state.selectedId));
+        if (id === state.selectedId) {
+          marker.setZIndexOffset(1000);
+        } else {
+          marker.setZIndexOffset(0);
+        }
+      });
+    }
+
+    function renderMarkers() {
+      const visibleIds = new Set(filteredParks().map((park) => park.properties.id));
+      state.markers.forEach((marker, id) => {
+        if (visibleIds.has(id)) {
+          if (!state.map.hasLayer(marker)) state.map.addLayer(marker);
+        } else {
+          state.map.removeLayer(marker);
+        }
+      });
+      state.labels.forEach((label, id) => {
+        if (visibleIds.has(id)) {
+          if (!state.map.hasLayer(label)) state.map.addLayer(label);
+        } else {
+          state.map.removeLayer(label);
+        }
+      });
+      updateMarkers();
+    }
+
+    function render() {
+      renderFilters();
+      renderList();
+      renderDetail();
+      renderMarkers();
+    }
+
+    function initMap() {
+      if (!window.L) {
+        els.mapStatus.textContent = "地图底图库未加载，请检查网络连接";
+        return false;
+      }
+      state.map = L.map("map", {
+        zoomControl: true,
+        minZoom: 9,
+        maxZoom: 18,
+        preferCanvas: true
+      }).setView([39.93, 116.38], 11);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(state.map);
+      return true;
+    }
+
+    function buildMarkerLayers() {
+      state.parks.forEach((park) => {
+        const props = park.properties;
+        const marker = L.marker(parkLatLng(park), {
+          icon: markerIcon(props.id === state.selectedId),
+          title: props.name
+        }).bindPopup(makePopup(park));
+        marker.on("click", () => selectPark(props.id, { pan: false }));
+        state.markers.set(props.id, marker);
+
+        const label = L.marker(parkLatLng(park), {
+          icon: labelIcon(props.name),
+          interactive: false,
+          keyboard: false
+        });
+        state.labels.set(props.id, label);
+      });
+    }
+
+    async function init() {
+      const mapReady = initMap();
+      const response = await fetch("data/beijing_famous_parks.geojson");
+      const geojson = await response.json();
+      state.parks = geojson.features;
+      state.selectedId = state.parks[0].properties.id;
+
+      if (mapReady) {
+        buildMarkerLayers();
+        render();
+        fitVisibleParks();
+        els.mapStatus.textContent = "已加载 12 个北京著名公园点位";
+      } else {
+        renderFilters();
+        renderList();
+        renderDetail();
+      }
+
+      els.search.addEventListener("input", (event) => {
+        state.query = event.target.value;
+        const first = filteredParks()[0];
+        if (first) state.selectedId = first.properties.id;
+        render();
+      });
+
+      els.fitAll.addEventListener("click", fitVisibleParks);
+      els.locateSelected.addEventListener("click", () => {
+        if (state.selectedId) selectPark(state.selectedId);
+      });
+    }
+
+    init().catch((error) => {
+      els.mapStatus.textContent = "数据加载失败，请检查本地文件";
+      els.detail.innerHTML = `<div class="detail-body"><div class="empty-state">${error.message}</div></div>`;
+    });
+  </script>
+</body>
+</html>
